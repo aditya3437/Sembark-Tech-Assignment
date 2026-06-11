@@ -1,4 +1,13 @@
-## Local Setup
+# Local Setup
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/aditya3437/Sembark-Tech-Assignment.git
+cd Sembark-Tech-Assignment
+```
+
+## Install Dependencies
 
 ```bash
 composer install
@@ -6,13 +15,15 @@ cp .env.example .env
 php artisan key:generate
 ```
 
+## Create Database
+
 Create a MySQL database, for example:
 
 ```sql
 CREATE DATABASE sembark;
 ```
 
-Then configure `.env`:
+Then configure your `.env` file:
 
 ```env
 DB_CONNECTION=mysql
@@ -23,45 +34,46 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Run migrations and seed the super admin:
+## Run Migrations and Seed Data
+
+Run the following command to migrate the database and seed the Super Admin user:
 
 ```bash
 php artisan migrate --seed
 php artisan serve
 ```
 
-Default login:
+## Default Login Credentials
 
-- Email: `superadmin@example.com`
-- Password: `password`
+* **Email:** `superadmin@example.com`
+* **Password:** `password`
 
-## Tests
+## Run Tests
 
 ```bash
 php artisan test
 ```
 
-## Demo Users
+## Create Demo Users
 
+Run the following commands to create demo users:
+
+### Admin User
 
 ```bash
 php artisan demo:user admin@example.com admin "Client Admin"
+```
+
+### Member User
+
+```bash
 php artisan demo:user member@example.com member "Client Member"
 ```
 
-Both users use password:
+### Demo User Password
+
+Both demo users use the following password:
 
 ```text
 password
 ```
-
-## AI Usage
-
-I used ChatGPT/Codex as a coding assistant for:
-
-- Reading the assignment requirements from the provided PDF.
-- Setting up the Laravel 10 project structure faster.
-- Debugging local setup issues such as Composer install timeout, PHPUnit database configuration, and Laravel test app key.
-- Drafting feature tests for the role/access rules.
-
-The implementation decisions I focused on were the data model, role behavior, URL visibility rules, MySQL setup, and manual testing flow.
